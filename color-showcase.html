@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض الألوان - ثيم الصحراء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Desert Theme Colors */
+            --primary: 194 125% 45%;
+            --primary-foreground: 194 5% 95%;
+            --secondary: 45 20% 93%;
+            --secondary-foreground: 45 15% 15%;
+            --accent: 142 76% 36%;
+            --accent-foreground: 142 5% 95%;
+            --destructive: 0 84% 60%;
+            --destructive-foreground: 0 5% 95%;
+            --muted: 45 15% 95%;
+            --muted-foreground: 45 8% 45%;
+            --card: 45 25% 98%;
+            --card-foreground: 45 15% 15%;
+            --border: 45 20% 85%;
+            --input: 45 20% 85%;
+            --ring: 194 125% 45%;
+            --text: 45 15% 15%;
+            --background: 45 30% 99%;
+            --foreground: 45 15% 15%;
+            --surface: 45 25% 98%;
+            --dust: 45 8% 55%;
+            --chart-1: 194 125% 45%;
+            --chart-2: 142 76% 36%;
+            --chart-3: 45 20% 85%;
+            --chart-4: 0 84% 60%;
+            --chart-5: 25 95% 65%;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: hsl(var(--background));
+            color: hsl(var(--text));
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: hsl(var(--primary));
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 40px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .color-card {
+            background: hsl(var(--card));
+            border: 1px solid hsl(var(--border));
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .color-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+        .color-preview {
+            height: 80px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .color-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: hsl(var(--text));
+        }
+
+        .color-variable {
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            color: hsl(var(--muted-foreground));
+            margin-bottom: 3px;
+        }
+
+        .color-hsl {
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: hsl(var(--muted-foreground));
+        }
+
+        .gradient-section {
+            margin-bottom: 40px;
+        }
+
+        .gradient-card {
+            background: hsl(var(--card));
+            border: 1px solid hsl(var(--border));
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .gradient-preview {
+            height: 100px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .gradient-desert {
+            background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)), hsl(var(--secondary)));
+        }
+
+        .gradient-sand {
+            background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+        }
+
+        .usage-examples {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .example-card {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .primary-bg { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+        .secondary-bg { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
+        .accent-bg { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+        .destructive-bg { background: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); }
+        .muted-bg { background: hsl(var(--muted)); color: hsl(var(--muted-foreground)); }
+        .card-bg { background: hsl(var(--card)); color: hsl(var(--card-foreground)); }
+        .surface-bg { background: hsl(var(--surface)); color: hsl(var(--text)); }
+        .border-example { 
+            background: hsl(var(--card)); 
+            border: 2px solid hsl(var(--border)); 
+            color: hsl(var(--text));
+        }
+
+        .theme-info {
+            background: hsl(var(--muted));
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 40px;
+        }
+
+        .theme-info h2 {
+            color: hsl(var(--primary));
+            margin-bottom: 15px;
+        }
+
+        .theme-info p {
+            margin-bottom: 10px;
+            color: hsl(var(--text));
+        }
+
+        .color-palette {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .palette-dot {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid hsl(var(--border));
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 معرض ألوان ثيم الصحراء</h1>
+        <p class="subtitle">نظام الألوان الجديد - Desert Theme</p>
+
+        <div class="theme-info">
+            <h2>معلومات الثيم</h2>
+            <p><strong>الاسم:</strong> ثيم الصحراء (Desert Theme)</p>
+            <p><strong>الألوان الرئيسية:</strong> برتقالي دافئ (Primary) + أخضر إسلامي (Accent) + بيج هادئ (Secondary)</p>
+            <p><strong>الاستخدام:</strong> واجهات مستخدم عربية حديثة مع إحساس دافئ وترحيبي</p>
+            
+            <div class="color-palette">
+                <div class="palette-dot" style="background: hsl(var(--primary));"></div>
+                <div class="palette-dot" style="background: hsl(var(--accent));"></div>
+                <div class="palette-dot" style="background: hsl(var(--secondary));"></div>
+                <div class="palette-dot" style="background: hsl(var(--destructive));"></div>
+                <div class="palette-dot" style="background: hsl(var(--muted));"></div>
+            </div>
+        </div>
+
+        <div class="gradient-section">
+            <h2 style="text-align: center; margin-bottom: 20px; color: hsl(var(--primary));">التدرجات</h2>
+            <div class="gradient-card">
+                <div class="gradient-preview gradient-desert">تدرج الصحراء الكامل</div>
+                <div class="color-name">gradient-desert</div>
+                <div class="color-variable">linear-gradient(135deg, primary, accent, secondary)</div>
+            </div>
+            <div class="gradient-card">
+                <div class="gradient-preview gradient-sand">تدرج الرمال</div>
+                <div class="color-name">gradient-sand</div>
+                <div class="color-variable">linear-gradient(135deg, primary, secondary)</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 20px; color: hsl(var(--primary));">متغيرات الألوان</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview primary-bg">Primary</div>
+                <div class="color-name">اللون الأساسي</div>
+                <div class="color-variable">--primary</div>
+                <div class="color-hsl">hsl(194, 125%, 45%) - برتقالي دافئ</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview accent-bg">Accent</div>
+                <div class="color-name">لون التمييز</div>
+                <div class="color-variable">--accent</div>
+                <div class="color-hsl">hsl(142, 76%, 36%) - أخضر إسلامي</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview secondary-bg">Secondary</div>
+                <div class="color-name">اللون الثانوي</div>
+                <div class="color-variable">--secondary</div>
+                <div class="color-hsl">hsl(45, 20%, 93%) - بيج هادئ</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview destructive-bg">Destructive</div>
+                <div class="color-name">لون التحذير</div>
+                <div class="color-variable">--destructive</div>
+                <div class="color-hsl">hsl(0, 84%, 60%) - أحمر</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview muted-bg">Muted</div>
+                <div class="color-name">لون هادئ</div>
+                <div class="color-variable">--muted</div>
+                <div class="color-hsl">hsl(45, 15%, 95%) - بيج فاتح جداً</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview card-bg">Card</div>
+                <div class="color-name">لون البطاقات</div>
+                <div class="color-variable">--card</div>
+                <div class="color-hsl">hsl(45, 25%, 98%) - أبيض بيجي</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview surface-bg">Surface</div>
+                <div class="color-name">لون السطح</div>
+                <div class="color-variable">--surface</div>
+                <div class="color-hsl">hsl(45, 25%, 98%) - مثل Card</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview border-example">Border</div>
+                <div class="color-name">لون الحواف</div>
+                <div class="color-variable">--border</div>
+                <div class="color-hsl">hsl(45, 20%, 85%) - بيج متوسط</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 20px; color: hsl(var(--primary));">ألوان النصوص</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--background)); color: hsl(var(--text));">نص رئيسي</div>
+                <div class="color-name">نص رئيسي</div>
+                <div class="color-variable">--text</div>
+                <div class="color-hsl">hsl(45, 15%, 15%) - رمادي داكن</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--background)); color: hsl(var(--muted-foreground));">نص ثانوي</div>
+                <div class="color-name">نص ثانوي</div>
+                <div class="color-variable">--muted-foreground</div>
+                <div class="color-hsl">hsl(45, 8%, 45%) - رمادي متوسط</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--background)); color: hsl(var(--dust));">نص غباري</div>
+                <div class="color-name">نص غباري</div>
+                <div class="color-variable">--dust</div>
+                <div class="color-hsl">hsl(45, 8%, 55%) - رمادي فاتح</div>
+            </div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 20px; color: hsl(var(--primary));">أمثلة الاستخدام</h2>
+        <div class="usage-examples">
+            <div class="example-card primary-bg">زر أساسي</div>
+            <div class="example-card secondary-bg">زر ثانوي</div>
+            <div class="example-card accent-bg">زر تمييز</div>
+            <div class="example-card destructive-bg">زر تحذير</div>
+            <div class="example-card muted-bg">زر هادئ</div>
+            <div class="example-card card-bg">بطاقة</div>
+            <div class="example-card surface-bg">سطح</div>
+            <div class="example-card border-example">حافة</div>
+        </div>
+
+        <h2 style="text-align: center; margin-bottom: 20px; color: hsl(var(--primary));">ألوان الرسوم البيانية</h2>
+        <div class="color-grid">
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--chart-1));">Chart 1</div>
+                <div class="color-name">رسم بياني 1</div>
+                <div class="color-variable">--chart-1</div>
+                <div class="color-hsl">hsl(194, 125%, 45%) - برتقالي</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--chart-2));">Chart 2</div>
+                <div class="color-name">رسم بياني 2</div>
+                <div class="color-variable">--chart-2</div>
+                <div class="color-hsl">hsl(142, 76%, 36%) - أخضر</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--chart-3));">Chart 3</div>
+                <div class="color-name">رسم بياني 3</div>
+                <div class="color-variable">--chart-3</div>
+                <div class="color-hsl">hsl(45, 20%, 85%) - بيج</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--chart-4));">Chart 4</div>
+                <div class="color-name">رسم بياني 4</div>
+                <div class="color-variable">--chart-4</div>
+                <div class="color-hsl">hsl(0, 84%, 60%) - أحمر</div>
+            </div>
+
+            <div class="color-card">
+                <div class="color-preview" style="background: hsl(var(--chart-5));">Chart 5</div>
+                <div class="color-name">رسم بياني 5</div>
+                <div class="color-variable">--chart-5</div>
+                <div class="color-hsl">hsl(25, 95%, 65%) - برتقالي فاتح</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
